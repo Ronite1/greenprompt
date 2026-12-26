@@ -60,6 +60,22 @@ def estimate_energy_co2(model, output_tokens):
     co2_g = kwh * GRID_G_PER_KWH
     return energy_wh, co2_g
 
+BASELINE_MODEL = MODELS["big"]   # we compare every answer against the largest model
+
+def calculate_savings(input_tokens, output_tokens, cost_usd, energy_wh, co2_g):
+    big_cost = calculate_cost(BASELINE_MODEL, input_tokens, output_tokens)
+    big_energy, big_co2 = estimate_energy_co2(BASELINE_MODEL, output_tokens)
+    saved_cost = big_cost - cost_usd
+    saved_co2 = big_co2 - co2_g
+    return {
+        "compared_with": BASELINE_MODEL,
+        "cost_saved_usd": round(saved_cost, 8),
+        "energy_saved_wh": round(big_energy - energy_wh, 4),
+        "co2_saved_g": round(saved_co2, 4),
+        "cost_saved_percent": round(saved_cost / big_cost * 100, 1) if big_cost else 0,
+        "co2_saved_percent": round(saved_co2 / big_co2 * 100, 1) if big_co2 else 0,
+    }
+
 class Question(BaseModel):
     prompt: str
     size: str = "small"
@@ -88,13 +104,16 @@ def ask(q: Question):
 
     return {
         "answer": answer,
-        "model": MODEL,
-        "input_tokens": input_tokens,
-        "output_tokens": output_tokens,
-        "cost_usd": round(cost_usd, 8),
-        "energy_wh": round(energy_wh, 4),
-        "co2_g": round(co2_g, 4),
-        "seconds": seconds
+        "eco_receipt": {
+            "model": MODEL,
+            "input_tokens": input_tokens,
+            "output_tokens": output_tokens,
+            "cost_usd": round(cost_usd, 8),
+            "energy_wh": round(energy_wh, 4),
+            "co2_g": round(co2_g, 4),
+            "seconds": seconds,
+            "savings": calculate_savings(input_tokens, output_tokens, cost_usd, energy_wh, co2_g)
+        }
     }
 
 @app.get("/history")
