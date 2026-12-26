@@ -1,6 +1,7 @@
 import time
 import sqlite3
 from fastapi import FastAPI
+from fastapi.responses import FileResponse
 from pydantic import BaseModel
 from dotenv import load_dotenv
 from litellm import completion
@@ -125,3 +126,39 @@ def history():
          "energy_wh": r[7], "co2_g": r[8], "seconds": r[9]}
         for r in rows
     ]
+
+@app.get("/stats")
+def stats():
+    rows = db.execute("SELECT model, input_tokens, output_tokens, cost_usd, energy_wh, co2_g, seconds FROM queries").fetchall()
+
+    total_cost = total_energy = total_co2 = total_seconds = 0
+    saved_cost = saved_energy = saved_co2 = 0
+    per_model = {}
+
+    for model, inp, out, cost, energy, co2, secs in rows:
+        total_cost += cost
+        total_energy += energy
+        total_co2 += co2
+        total_seconds += secs
+        s = calculate_savings(inp, out, cost, energy, co2)
+        saved_cost += s["cost_saved_usd"]
+        saved_energy += s["energy_saved_wh"]
+        saved_co2 += s["co2_saved_g"]
+        per_model[model] = per_model.get(model, 0) + 1
+
+    count = len(rows)
+    return {
+        "total_queries": count,
+        "total_cost_usd": round(total_cost, 8),
+        "total_energy_wh": round(total_energy, 4),
+        "total_co2_g": round(total_co2, 4),
+        "saved_cost_usd": round(saved_cost, 8),
+        "saved_energy_wh": round(saved_energy, 4),
+        "saved_co2_g": round(saved_co2, 4),
+        "avg_seconds": round(total_seconds / count, 2) if count else 0,
+        "queries_per_model": per_model,
+    }
+
+@app.get("/dashboard")
+def dashboard():
+    return FileResponse("dashboard.html")

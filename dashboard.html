@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>GreenPrompt Dashboard</title>
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<style>
+  body { font-family: Arial, sans-serif; background: #f4f7f4; margin: 0; padding: 24px; color: #222; }
+  h1 { margin: 0 0 4px 0; color: #1b5e20; }
+  .sub { color: #666; margin-bottom: 20px; }
+  .cards { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; margin-bottom: 20px; }
+  .card { background: white; border-radius: 10px; padding: 16px; box-shadow: 0 1px 4px rgba(0,0,0,0.08); }
+  .card .label { font-size: 13px; color: #666; }
+  .card .value { font-size: 24px; font-weight: bold; margin-top: 6px; }
+  .green { color: #2e7d32; }
+  .row { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-bottom: 20px; }
+  .box { background: white; border-radius: 10px; padding: 16px; box-shadow: 0 1px 4px rgba(0,0,0,0.08); }
+  textarea { width: 100%; height: 60px; font-size: 14px; padding: 8px; box-sizing: border-box; }
+  button { background: #2e7d32; color: white; border: none; padding: 10px 18px; border-radius: 6px; cursor: pointer; font-size: 14px; }
+  button:disabled { background: #999; }
+  select { padding: 8px; font-size: 14px; }
+  .receipt { background: #f1f8e9; border-left: 4px solid #2e7d32; padding: 10px; margin-top: 12px; font-size: 14px; white-space: pre-wrap; }
+  table { width: 100%; border-collapse: collapse; font-size: 13px; }
+  th, td { text-align: left; padding: 8px; border-bottom: 1px solid #eee; }
+  th { background: #f1f8e9; }
+</style>
+</head>
+<body>
+
+<h1>🌱 GreenPrompt Dashboard</h1>
+<div class="sub">Carbon aware LLM gateway: cost, energy and CO₂ of every query</div>
+
+<div class="cards">
+  <div class="card"><div class="label">Total queries</div><div class="value" id="queries">-</div></div>
+  <div class="card"><div class="label">Total cost (USD)</div><div class="value" id="cost">-</div></div>
+  <div class="card"><div class="label">Total CO₂ (g)</div><div class="value" id="co2">-</div></div>
+  <div class="card"><div class="label">CO₂ saved vs largest model (g)</div><div class="value green" id="saved">-</div></div>
+</div>
+
+<div class="row">
+  <div class="box">
+    <h3>Ask GreenPrompt</h3>
+    <textarea id="prompt" placeholder="Type a question..."></textarea><br><br>
+    <select id="size">
+      <option value="small">Small model (gpt-oss-20b)</option>
+      <option value="big">Big model (gpt-oss-120b)</option>
+    </select>
+    <button id="askBtn" onclick="ask()">Ask</button>
+    <div id="answer"></div>
+  </div>
+  <div class="box">
+    <h3>Spent vs saved</h3>
+    <canvas id="savingsChart"></canvas>
+  </div>
+</div>
+
+<div class="row">
+  <div class="box">
+    <h3>Queries per model</h3>
+    <canvas id="modelChart"></canvas>
+  </div>
+  <div class="box">
+    <h3>Recent queries</h3>
+    <table>
+      <thead><tr><th>Time</th><th>Prompt</th><th>Model</th><th>Cost ($)</th><th>CO₂ (g)</th></tr></thead>
+      <tbody id="history"></tbody>
+    </table>
+  </div>
+</div>
+
+<script>
+let savingsChart, modelChart;
+
+async function loadStats() {
+  const s = await (await fetch("/stats")).json();
+  document.getElementById("queries").textContent = s.total_queries;
+  document.getElementById("cost").textContent = s.total_cost_usd.toFixed(6);
+  document.getElementById("co2").textContent = s.total_co2_g.toFixed(2);
+  document.getElementById("saved").textContent = s.saved_co2_g.toFixed(2);
+
+  const sData = {
+    labels: ["Cost (millionths of $)", "Energy (Wh)", "CO₂ (g)"],
+    datasets: [
+      { label: "Spent", data: [s.total_cost_usd * 1e6, s.total_energy_wh, s.total_co2_g], backgroundColor: "#90a4ae" },
+      { label: "Saved", data: [s.saved_cost_usd * 1e6, s.saved_energy_wh, s.saved_co2_g], backgroundColor: "#66bb6a" }
+    ]
+  };
+  if (savingsChart) savingsChart.destroy();
+  savingsChart = new Chart(document.getElementById("savingsChart"), { type: "bar", data: sData });
+
+  const models = Object.keys(s.queries_per_model);
+  const counts = Object.values(s.queries_per_model);
+  if (modelChart) modelChart.destroy();
+  modelChart = new Chart(document.getElementById("modelChart"), {
+    type: "doughnut",
+    data: { labels: models, datasets: [{ data: counts, backgroundColor: ["#66bb6a", "#ef5350", "#42a5f5"] }] }
+  });
+}
+
+async function loadHistory() {
+  const rows = await (await fetch("/history")).json();
+  document.getElementById("history").innerHTML = rows.map(r =>
+    `<tr><td>${r.time}</td><td>${r.prompt}</td><td>${r.model.replace("openai/", "")}</td>
+     <td>${r.cost_usd.toFixed(6)}</td><td>${r.co2_g.toFixed(3)}</td></tr>`
+  ).join("");
+}
+
+async function ask() {
+  const prompt = document.getElementById("prompt").value.trim();
+  if (!prompt) return;
+  const btn = document.getElementById("askBtn");
+  btn.disabled = true; btn.textContent = "Thinking...";
+  const res = await fetch("/ask", {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({ prompt: prompt, size: document.getElementById("size").value })
+  });
+  const data = await res.json();
+  const e = data.eco_receipt;
+  document.getElementById("answer").innerHTML =
+    `<p><b>Answer:</b> ${data.answer}</p>
+     <div class="receipt">🧾 Eco-Receipt
+Model: ${e.model}
+Tokens: ${e.input_tokens} in / ${e.output_tokens} out
+Cost: $${e.cost_usd}
+Energy: ${e.energy_wh} Wh   CO₂: ${e.co2_g} g
+Saved vs largest model: ${e.savings.cost_saved_percent}% cost, ${e.savings.co2_saved_percent}% CO₂</div>`;
+  btn.disabled = false; btn.textContent = "Ask";
+  loadStats(); loadHistory();
+}
+
+loadStats();
+loadHistory();
+</script>
+</body>
+</html>
