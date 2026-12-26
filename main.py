@@ -20,6 +20,8 @@ CREATE TABLE IF NOT EXISTS queries (
     input_tokens INTEGER,
     output_tokens INTEGER,
     cost_usd REAL,
+    energy_wh REAL,
+    co2_g REAL,
     seconds REAL
 )
 """)
@@ -36,9 +38,27 @@ PRICES = {
     "openai/gpt-oss-120b": {"input": 0.33, "output": 0.71},
 }
 
+# Active parameters in billions (mixture-of-experts: only these work per token)
+ACTIVE_PARAMS = {
+    "openai/gpt-oss-20b": 3.6,
+    "openai/gpt-oss-120b": 5.1,
+}
+
+# --- Carbon estimation settings (EcoLogits-style method) ---
+KWH_PER_TOKEN_PER_BILLION = 1.17e-6   # energy per output token per billion active params
+KWH_PER_REQUEST = 4.05e-5             # small fixed energy for every request
+PUE = 1.2                              # data centre overhead (cooling etc.)
+GRID_G_PER_KWH = 475                   # grams of CO2 per kWh (world average, change if needed)
+
 def calculate_cost(model, input_tokens, output_tokens):
     p = PRICES[model]
     return (input_tokens / 1_000_000) * p["input"] + (output_tokens / 1_000_000) * p["output"]
+
+def estimate_energy_co2(model, output_tokens):
+    kwh = (output_tokens * KWH_PER_TOKEN_PER_BILLION * ACTIVE_PARAMS[model] + KWH_PER_REQUEST) * PUE
+    energy_wh = kwh * 1000
+    co2_g = kwh * GRID_G_PER_KWH
+    return energy_wh, co2_g
 
 class Question(BaseModel):
     prompt: str
@@ -58,10 +78,11 @@ def ask(q: Question):
     input_tokens = response.usage.prompt_tokens
     output_tokens = response.usage.completion_tokens
     cost_usd = calculate_cost(MODEL, input_tokens, output_tokens)
+    energy_wh, co2_g = estimate_energy_co2(MODEL, output_tokens)
 
     db.execute(
-        "INSERT INTO queries (time, prompt, answer, model, input_tokens, output_tokens, cost_usd, seconds) VALUES (datetime('now','localtime'), ?, ?, ?, ?, ?, ?, ?)",
-        (q.prompt, answer, MODEL, input_tokens, output_tokens, cost_usd, seconds)
+        "INSERT INTO queries (time, prompt, answer, model, input_tokens, output_tokens, cost_usd, energy_wh, co2_g, seconds) VALUES (datetime('now','localtime'), ?, ?, ?, ?, ?, ?, ?, ?, ?)",
+        (q.prompt, answer, MODEL, input_tokens, output_tokens, cost_usd, energy_wh, co2_g, seconds)
     )
     db.commit()
 
@@ -71,14 +92,17 @@ def ask(q: Question):
         "input_tokens": input_tokens,
         "output_tokens": output_tokens,
         "cost_usd": round(cost_usd, 8),
+        "energy_wh": round(energy_wh, 4),
+        "co2_g": round(co2_g, 4),
         "seconds": seconds
     }
 
 @app.get("/history")
 def history():
-    rows = db.execute("SELECT id, time, prompt, model, input_tokens, output_tokens, cost_usd, seconds FROM queries ORDER BY id DESC LIMIT 20").fetchall()
+    rows = db.execute("SELECT id, time, prompt, model, input_tokens, output_tokens, cost_usd, energy_wh, co2_g, seconds FROM queries ORDER BY id DESC LIMIT 20").fetchall()
     return [
         {"id": r[0], "time": r[1], "prompt": r[2], "model": r[3],
-         "input_tokens": r[4], "output_tokens": r[5], "cost_usd": r[6], "seconds": r[7]}
+         "input_tokens": r[4], "output_tokens": r[5], "cost_usd": r[6],
+         "energy_wh": r[7], "co2_g": r[8], "seconds": r[9]}
         for r in rows
     ]
