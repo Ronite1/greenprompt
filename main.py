@@ -1,3 +1,4 @@
+import os
 import re
 import time
 import sqlite3
@@ -78,6 +79,7 @@ ROUTE_TABLE = {
     ("medium", "logical"):     ("small", "medium"),
     ("hard",   "logical"):     ("big",   "high"),
 }
+LEVELS = {"easy": 0, "medium": 1, "hard": 2}
 
 # If a medium question fails the quality check, use these on the big model
 ESCALATION_THINKING = {"theoretical": "low", "logical": "high"}
@@ -86,16 +88,31 @@ ESCALATION_THINKING = {"theoretical": "low", "logical": "high"}
 WEAK_ANSWER_PHRASES = ["i don't know", "i do not know", "i'm not sure", "i am not sure",
                        "i cannot", "i can't help", "unable to answer", "not enough information"]
 
+# --- Load the ML classifier once, at startup (falls back to rules if missing) ---
+ML_MODEL = None
+EMBEDDER = None
+if os.path.exists("router_model.joblib"):
+    try:
+        import joblib
+        from sentence_transformers import SentenceTransformer
+        ML_MODEL = joblib.load("router_model.joblib")
+        EMBEDDER = SentenceTransformer(ML_MODEL["embed_model"])
+        print("✅ ML router loaded")
+    except Exception as e:
+        print(f"⚠️ Could not load ML router, using rules only: {e}")
+else:
+    print("⚠️ router_model.joblib not found, using rules only")
+
 def find_words(text, words):
     """Return the words/phrases that appear as whole words in the text."""
     return [w for w in words if re.search(r"\b" + re.escape(w) + r"\b", text)]
 
 def route_prompt(prompt):
+    """RULES router: keyword-based difficulty and kind."""
     text = prompt.lower()
     score = 0
     reasons = []
 
-    # 1. Difficulty score
     words = len(prompt.split())
     if words > 60:
         score += 2
@@ -148,15 +165,12 @@ def route_prompt(prompt):
     else:
         difficulty = "hard"
 
-    # 2. Kind: logical or theoretical
     is_logical = has_code or has_math or bool(logic_found)
     kind = "logical" if is_logical else "theoretical"
-
-    # 3. Look up model size and thinking level
     size, thinking = ROUTE_TABLE[(difficulty, kind)]
 
     if not reasons:
-        reasons.append("short simple question")
+        reasons.append("no keywords found")
 
     return {
         "route": f"{difficulty} + {kind}",
@@ -165,7 +179,72 @@ def route_prompt(prompt):
         "size": size,
         "thinking": thinking,
         "score": score,
+        "short_requested": bool(short_found),
         "reason": "; ".join(reasons),
+    }
+
+def ml_predict(prompt):
+    """ML router: meaning-based difficulty and kind, with confidence."""
+    X = EMBEDDER.encode([prompt])
+    d_probs = ML_MODEL["difficulty"].predict_proba(X)[0]
+    k_probs = ML_MODEL["kind"].predict_proba(X)[0]
+    d_classes = ML_MODEL["difficulty"].classes_
+    k_classes = ML_MODEL["kind"].classes_
+    return {
+        "difficulty": d_classes[d_probs.argmax()],
+        "difficulty_confidence": round(float(d_probs.max()) * 100, 1),
+        "kind": k_classes[k_probs.argmax()],
+        "kind_confidence": round(float(k_probs.max()) * 100, 1),
+    }
+
+def hybrid_route(prompt):
+    """HYBRID router: ask rules and ML, then resolve conflicts with 3 rules."""
+    rules = route_prompt(prompt)
+
+    if ML_MODEL is None:
+        rules["decided_by"] = "rules only (ML not loaded)"
+        rules["rules_opinion"] = rules["route"]
+        rules["ml_opinion"] = None
+        return rules
+
+    ml = ml_predict(prompt)
+    notes = []
+
+    # Rule 1: kind -> logical wins
+    kind = "logical" if (rules["kind"] == "logical" or ml["kind"] == "logical") else "theoretical"
+    if rules["kind"] != ml["kind"]:
+        notes.append("kind: logical wins")
+
+    # Rule 2: difficulty -> the higher level wins
+    if LEVELS[ml["difficulty"]] > LEVELS[rules["difficulty"]]:
+        difficulty = ml["difficulty"]
+        notes.append("difficulty: ML higher, ML wins")
+    elif LEVELS[rules["difficulty"]] > LEVELS[ml["difficulty"]]:
+        difficulty = rules["difficulty"]
+        notes.append("difficulty: rules higher, rules win")
+    else:
+        difficulty = rules["difficulty"]
+
+    # Rule 3: short-answer override
+    if rules["short_requested"] and difficulty != "easy":
+        difficulty = "easy"
+        notes.append("short answer requested, forced easy")
+
+    if not notes:
+        notes.append("rules and ML agree")
+
+    size, thinking = ROUTE_TABLE[(difficulty, kind)]
+    return {
+        "route": f"{difficulty} + {kind}",
+        "difficulty": difficulty,
+        "kind": kind,
+        "size": size,
+        "thinking": thinking,
+        "score": rules["score"],
+        "rules_opinion": rules["route"],
+        "ml_opinion": f"{ml['difficulty']} ({ml['difficulty_confidence']}%) + {ml['kind']} ({ml['kind_confidence']}%)",
+        "decided_by": "; ".join(notes),
+        "reason": rules["reason"],
     }
 
 def calculate_cost(model, input_tokens, output_tokens):
@@ -205,7 +284,6 @@ def quality_check(prompt, result):
     answer = result["answer"].strip()
     lower = answer.lower()
 
-    # a) Quick free checks
     if not answer:
         return False, "rules", "empty answer", None
     if result["finish_reason"] == "length":
@@ -214,7 +292,6 @@ def quality_check(prompt, result):
     if weak:
         return False, "rules", "weak answer phrase: " + weak[0], None
 
-    # b) Judge: the small model checks the answer
     judge_messages = [{
         "role": "user",
         "content": (
@@ -228,7 +305,6 @@ def quality_check(prompt, result):
     verdict = judge["answer"].strip().upper()
     if "FAIL" in verdict:
         return False, "judge", "judge said FAIL", judge
-    # If the judge says PASS or gives an unclear reply, we keep the small answer (green first)
     return True, "judge", "judge said PASS" if "PASS" in verdict else "judge unclear, kept small answer", judge
 
 BASELINE_MODEL = MODELS["big"]   # we compare every answer against the largest model
@@ -256,9 +332,11 @@ class Question(BaseModel):
 def ask(q: Question):
     if q.size in ("small", "big"):
         routing = {"route": f"manual {q.size}", "difficulty": "manual", "kind": "manual",
-                   "size": q.size, "thinking": "medium", "score": None, "reason": "chosen by user"}
+                   "size": q.size, "thinking": "medium", "score": None,
+                   "rules_opinion": None, "ml_opinion": None,
+                   "decided_by": "chosen by user", "reason": "chosen by user"}
     else:
-        routing = route_prompt(q.prompt)
+        routing = hybrid_route(q.prompt)
 
     messages = [{"role": "user", "content": q.prompt}]
     calls = []
@@ -287,7 +365,7 @@ def ask(q: Question):
             final = second
             escalated = 1
 
-    # 3. Add up everything we spent (all calls, including the judge and any escalation)
+    # 3. Add up everything we spent
     total_in = sum(c["input_tokens"] for c in calls)
     total_out = sum(c["output_tokens"] for c in calls)
     total_cost = sum(c["cost_usd"] for c in calls)

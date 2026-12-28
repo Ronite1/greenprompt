@@ -8,7 +8,7 @@
   body { font-family: Arial, sans-serif; background: #f4f7f4; margin: 0; padding: 24px; color: #222; }
   h1 { margin: 0 0 4px 0; color: #1b5e20; }
   .sub { color: #666; margin-bottom: 20px; }
-  .cards { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; margin-bottom: 20px; }
+  .cards { display: grid; grid-template-columns: repeat(5, 1fr); gap: 16px; margin-bottom: 20px; }
   .card { background: white; border-radius: 10px; padding: 16px; box-shadow: 0 1px 4px rgba(0,0,0,0.08); }
   .card .label { font-size: 13px; color: #666; }
   .card .value { font-size: 24px; font-weight: bold; margin-top: 6px; }
@@ -35,6 +35,7 @@
   <div class="card"><div class="label">Total cost (USD)</div><div class="value" id="cost">-</div></div>
   <div class="card"><div class="label">Total CO₂ (g)</div><div class="value" id="co2">-</div></div>
   <div class="card"><div class="label">CO₂ saved vs largest model (g)</div><div class="value green" id="saved">-</div></div>
+  <div class="card"><div class="label">Escalation rate (medium)</div><div class="value" id="escrate">-</div></div>
 </div>
 
 <div class="row">
@@ -42,8 +43,9 @@
     <h3>Ask GreenPrompt</h3>
     <textarea id="prompt" placeholder="Type a question..."></textarea><br><br>
     <select id="size">
-      <option value="small">Small model (gpt-oss-20b)</option>
-      <option value="big">Big model (gpt-oss-120b)</option>
+      <option value="auto">Auto (GreenPrompt decides)</option>
+      <option value="small">Force small model</option>
+      <option value="big">Force big model</option>
     </select>
     <button id="askBtn" onclick="ask()">Ask</button>
     <div id="answer"></div>
@@ -56,20 +58,20 @@
 
 <div class="row">
   <div class="box">
-    <h3>Queries per model</h3>
-    <canvas id="modelChart"></canvas>
+    <h3>Queries per route</h3>
+    <canvas id="routeChart"></canvas>
   </div>
   <div class="box">
     <h3>Recent queries</h3>
     <table>
-      <thead><tr><th>Time</th><th>Prompt</th><th>Model</th><th>Cost ($)</th><th>CO₂ (g)</th></tr></thead>
+      <thead><tr><th>Time</th><th>Prompt</th><th>Route</th><th>Model</th><th>Esc.</th><th>CO₂ (g)</th></tr></thead>
       <tbody id="history"></tbody>
     </table>
   </div>
 </div>
 
 <script>
-let savingsChart, modelChart;
+let savingsChart, routeChart;
 
 async function loadStats() {
   const s = await (await fetch("/stats")).json();
@@ -77,6 +79,7 @@ async function loadStats() {
   document.getElementById("cost").textContent = s.total_cost_usd.toFixed(6);
   document.getElementById("co2").textContent = s.total_co2_g.toFixed(2);
   document.getElementById("saved").textContent = s.saved_co2_g.toFixed(2);
+  document.getElementById("escrate").textContent = s.escalation_rate_percent + "%";
 
   const sData = {
     labels: ["Cost (millionths of $)", "Energy (Wh)", "CO₂ (g)"],
@@ -88,20 +91,22 @@ async function loadStats() {
   if (savingsChart) savingsChart.destroy();
   savingsChart = new Chart(document.getElementById("savingsChart"), { type: "bar", data: sData });
 
-  const models = Object.keys(s.queries_per_model);
-  const counts = Object.values(s.queries_per_model);
-  if (modelChart) modelChart.destroy();
-  modelChart = new Chart(document.getElementById("modelChart"), {
+  const routes = Object.keys(s.queries_per_route);
+  const counts = Object.values(s.queries_per_route);
+  if (routeChart) routeChart.destroy();
+  routeChart = new Chart(document.getElementById("routeChart"), {
     type: "doughnut",
-    data: { labels: models, datasets: [{ data: counts, backgroundColor: ["#66bb6a", "#ef5350", "#42a5f5"] }] }
+    data: { labels: routes, datasets: [{ data: counts,
+      backgroundColor: ["#66bb6a", "#42a5f5", "#ef5350", "#ffa726", "#ab47bc", "#26a69a", "#bdbdbd"] }] }
   });
 }
 
 async function loadHistory() {
   const rows = await (await fetch("/history")).json();
   document.getElementById("history").innerHTML = rows.map(r =>
-    `<tr><td>${r.time}</td><td>${r.prompt}</td><td>${r.model.replace("openai/", "")}</td>
-     <td>${r.cost_usd.toFixed(6)}</td><td>${r.co2_g.toFixed(3)}</td></tr>`
+    `<tr><td>${r.time}</td><td>${r.prompt}</td><td>${r.route}</td>
+     <td>${r.model.replace("openai/", "")}</td><td>${r.escalated ? "⬆️" : ""}</td>
+     <td>${r.co2_g.toFixed(3)}</td></tr>`
   ).join("");
 }
 
@@ -117,13 +122,21 @@ async function ask() {
   });
   const data = await res.json();
   const e = data.eco_receipt;
+  const r = data.routing;
+  const qc = data.quality_check;
   document.getElementById("answer").innerHTML =
     `<p><b>Answer:</b> ${data.answer}</p>
-     <div class="receipt">🧾 Eco-Receipt
-Model: ${e.model}
-Tokens: ${e.input_tokens} in / ${e.output_tokens} out
-Cost: $${e.cost_usd}
-Energy: ${e.energy_wh} Wh   CO₂: ${e.co2_g} g
+     <div class="receipt">🧭 Route: ${r.route}  →  ${r.size} model, ${r.thinking} thinking
+Why: ${r.reason}
+Quality check: ${qc.checked ? (qc.passed ? "passed ✅" : "failed ❌ (" + qc.reason + ")") : "not needed"}
+Escalated: ${data.escalated ? "yes ⬆️ (moved to big model)" : "no"}
+
+🧾 Eco-Receipt
+Final model: ${e.final_model} (${e.final_thinking} thinking)
+Calls made: ${e.calls.length}
+Tokens: ${e.total_input_tokens} in / ${e.total_output_tokens} out
+Cost: $${e.total_cost_usd}
+Energy: ${e.total_energy_wh} Wh   CO₂: ${e.total_co2_g} g
 Saved vs largest model: ${e.savings.cost_saved_percent}% cost, ${e.savings.co2_saved_percent}% CO₂</div>`;
   btn.disabled = false; btn.textContent = "Ask";
   loadStats(); loadHistory();

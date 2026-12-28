@@ -1,0 +1,419 @@
+prompt,difficulty,kind
+What is the capital city of Canada?,easy,theoretical
+Who invented the World Wide Web?,easy,theoretical
+How does photosynthesis work in simple terms?,medium,theoretical
+Define the term 'algorithm' in computer science.,easy,theoretical
+Which element has the chemical symbol Fe?,easy,theoretical
+Can you tell me what GDP stands for?,easy,theoretical
+When did the Berlin Wall fall?,easy,theoretical
+Explain the meaning of the phrase 'carpe diem'.,easy,theoretical
+What does HTTP stand for in web technology?,easy,theoretical
+Who was the first woman to win a Nobel Prize?,easy,theoretical
+Which planet is known as the Red Planet?,easy,theoretical
+How many continents are there on Earth?,easy,theoretical
+What is the primary language spoken in Brazil?,easy,theoretical
+Define 'blockchain' in two sentences.,easy,theoretical
+Who painted the Mona Mona Lisa?,easy,theoretical
+What is the main function of the kidneys?,easy,theoretical
+When is Independence Day celebrated in the United States?,easy,theoretical
+Explain the difference between a debit card and a credit card.,medium,theoretical
+What does the acronym AI mean?,easy,theoretical
+Who discovered penicillin?,easy,theoretical
+Which country hosts the city of Marrakech?,easy,theoretical
+What is the boiling point of water at sea level?,easy,theoretical
+Define 'inflation' in economics.,easy,theoretical
+How many bits are in a byte?,easy,theoretical
+What is the name of the longest river in Africa?,easy,theoretical
+Who wrote the play 'Hamlet'?,easy,theoretical
+What does the term 'open source' refer to?,easy,theoretical
+Which animal is known as the king of the jungle?,easy,theoretical
+Explain what a meme is in internet culture.,easy,theoretical
+What is the chemical formula for table salt?,easy,theoretical
+Who founded Microsoft?,easy,theoretical
+When is the next total solar eclipse visible in North America?,easy,theoretical
+Define 'photoshop' as a software tool.,easy,theoretical
+What is the smallest prime number?,easy,theoretical
+Who was the first person to walk on the Moon?,easy,theoretical
+Which sport uses a shuttlecock?,easy,theoretical
+What does the term 'IPO' stand for in finance?,easy,theoretical
+Explain the concept of 'cloud computing' in one line.,easy,theoretical
+What language is primarily spoken in Switzerland?,easy,theoretical
+Who composed the Fifth Symphony?,easy,theoretical
+What is the purpose of a firewall in networking?,easy,theoretical
+Which continent has the most countries?,easy,theoretical
+Define 'sustainable development' briefly.,easy,theoretical
+What does the emoji 🧠 typically represent?,easy,theoretical
+Who is the author of the 'Harry Potter' series?,easy,theoretical
+What is the difference between a virus and a bacterium?,medium,theoretical
+When was the first iPhone released?,easy,theoretical
+Explain the term 'supply and demand' in simple words.,medium,theoretical
+Which vitamin is produced when you spend time in sunlight?,easy,theoretical
+What is the main ingredient in guacamole?,easy,theoretical
+Can you explain how photosynthesis works in plants?,medium,theoretical
+What were the main causes of the fall of the Roman Empire?,medium,theoretical
+Describe the process of creating a simple REST API using Node.js.,medium,theoretical
+Could you summarize the key principles of Keynesian economics?,medium,theoretical
+How does a blockchain ensure the integrity of transactions?,medium,theoretical
+Write a polite email requesting a deadline extension for a project.,medium,theoretical
+Why is the concept of entropy important in thermodynamics?,medium,theoretical
+Give me a short poem about a rainy city night.,medium,theoretical
+Explain the differences between TCP and UDP protocols.,medium,theoretical
+What steps should I follow to start a small home garden?,medium,theoretical
+Summarize the plot of Mary Shelley's *Frankenstein* in a paragraph.,medium,theoretical
+Describe how credit scores are calculated and why they matter.,medium,theoretical
+Can you outline the main ideas behind the theory of relativity?,medium,theoretical
+Write a friendly thank‑you note to a colleague who helped with a presentation.,medium,theoretical
+How does the immune system recognize and fight off viruses?,medium,theoretical
+Explain the significance of the Magna Carta in English history.,medium,theoretical
+What are the best practices for securing a personal Wi‑Fi network?,medium,theoretical
+Give a brief overview of the Renaissance period in Europe.,medium,theoretical
+Describe how to brew a perfect cup of pour‑over coffee.,medium,theoretical
+Could you detail the process of filing taxes for a freelancer in the US?,medium,theoretical
+Explain why biodiversity loss is a critical environmental issue.,medium,theoretical
+Write a short motivational paragraph for someone preparing for a marathon.,medium,theoretical
+How do electric cars convert battery power into motion?,medium,theoretical
+Summarize the plot of the TV series *Breaking Bad* without spoilers.,medium,theoretical
+What are the main components of a modern data warehouse architecture?,medium,theoretical
+Describe the cultural significance of the Day of the Dead in Mexico.,medium,theoretical
+Explain how machine learning models are trained using gradient descent.,medium,theoretical
+Write a concise apology letter for missing a friend's birthday dinner.,medium,theoretical
+Why do humans experience the phenomenon of déjà vu?,medium,theoretical
+Give an overview of the steps involved in publishing a research paper.,medium,theoretical
+How does the process of photosynthesis differ between C3 and C4 plants?,medium,theoretical
+Explain the role of the Federal Reserve in managing the US economy.,medium,theoretical
+Describe the typical workflow for a software development sprint.,medium,theoretical
+What are the health benefits of practicing mindfulness meditation?,medium,theoretical
+"Write a short, formal request for a recommendation letter from a professor.",medium,theoretical
+How does the process of cellular respiration generate ATP?,medium,theoretical
+Summarize the key events of the Apollo 11 mission to the moon.,medium,theoretical
+Explain the concept of supply and demand using a real‑world example.,medium,theoretical
+Describe the steps to set up a budget using the 50/30/20 rule.,medium,theoretical
+What is the significance of the Higgs boson in particle physics?,medium,theoretical
+Write a brief invitation for a virtual book club meeting.,medium,theoretical
+How do antibiotics work to fight bacterial infections?,medium,theoretical
+Explain the main differences between an LLC and a corporation.,medium,theoretical
+Describe the process of editing a video in Adobe Premiere Pro.,medium,theoretical
+What are the ethical considerations of using AI in hiring decisions?,medium,theoretical
+"Write a short, heartfelt birthday message for a sibling.",medium,theoretical
+How does the water cycle maintain Earth's climate balance?,medium,theoretical
+Summarize the plot and themes of Shakespeare's *Macbeth*.,medium,theoretical
+Explain the benefits of using version control systems like Git.,medium,theoretical
+Describe the steps to prepare for a job interview in the tech industry.,medium,theoretical
+How would you critically evaluate the effectiveness of universal basic income as a solution to automation-driven unemployment?,hard,theoretical
+Explain the philosophical differences between utilitarianism and deontological ethics in the context of modern AI governance.,medium,theoretical
+Compare and contrast the causes and long‑term impacts of the French Revolution and the Russian Revolution.,medium,theoretical
+What are the potential geopolitical consequences of a large‑scale shift to renewable energy in the next two decades?,medium,theoretical
+Discuss the theoretical limits of quantum computing and their implications for cryptography.,hard,theoretical
+In what ways could the adoption of a four‑day workweek reshape corporate culture and employee wellbeing?,medium,theoretical
+Analyze the role of narrative framing in shaping public opinion on climate change policy.,medium,theoretical
+"Critically assess the merits and drawbacks of a cash‑less society from economic, privacy, and social perspectives.",medium,theoretical
+How might the concept of the “tragedy of the commons” apply to digital ecosystems such as social media platforms?,medium,theoretical
+Explain how the principle of emergent behavior influences the design of decentralized autonomous organizations.,medium,theoretical
+What are the ethical considerations surrounding the use of gene editing technologies like CRISPR in human embryos?,medium,theoretical
+Compare the explanatory power of string theory versus loop quantum gravity in unifying general relativity and quantum mechanics.,hard,theoretical
+Discuss the long‑term cultural ramifications of streaming services displacing traditional broadcast television.,medium,theoretical
+How does the theory of punctuated equilibrium challenge traditional Darwinian gradualism in evolutionary biology?,medium,theoretical
+Evaluate the potential social and economic outcomes of implementing a global carbon tax.,medium,theoretical
+In what manner could blockchain technology transform supply‑chain transparency and accountability?,medium,theoretical
+Critique the arguments for and against the abolition of private property in contemporary political theory.,hard,theoretical
+Explain the relationship between the Efficient Market Hypothesis and behavioral finance anomalies.,medium,theoretical
+What are the systemic risks associated with the rise of algorithmic trading in volatile markets?,medium,theoretical
+Analyze the interplay between language policy and national identity in multilingual countries.,medium,theoretical
+How might advancements in brain‑computer interfaces reshape notions of personal agency and responsibility?,hard,theoretical
+Discuss the historical factors that led to the rise and fall of the Ottoman Empire and their relevance today.,hard,theoretical
+Compare the strengths and limitations of Agile versus Waterfall methodologies in large‑scale software projects.,medium,theoretical
+What are the sociopolitical implications of increasing reliance on AI‑generated content in journalism?,hard,theoretical
+Explain the concept of “social capital” and its influence on economic development in emerging economies.,medium,theoretical
+How could the adoption of a universal digital identity affect privacy rights and state surveillance?,medium,theoretical
+Critically evaluate the effectiveness of sanctions as a tool of foreign policy in the 21st century.,hard,theoretical
+Discuss the role of myth and collective memory in shaping contemporary national narratives.,medium,theoretical
+What are the ethical dilemmas faced by autonomous weapons systems in compliance with international humanitarian law?,medium,theoretical
+Analyze the factors that contribute to the digital divide and propose multifaceted solutions.,hard,theoretical
+Explain how the concept of “bounded rationality” challenges classical economic assumptions about consumer behavior.,medium,theoretical
+In what ways might the transition to a circular economy transform industrial practices and consumer habits?,medium,theoretical
+Compare the philosophical underpinnings of liberal democracy and deliberative democracy.,medium,theoretical
+What are the long‑term educational outcomes of integrating gamification into formal curricula?,medium,theoretical
+Discuss how the concept of “risk society” explains contemporary attitudes toward technological innovation.,medium,theoretical
+How does the principle of “network externalities” affect competition among tech giants?,medium,theoretical
+Critically assess the viability of space colonization as a solution to Earth's resource constraints.,hard,theoretical
+Explain the impact of the “Great Divergence” on global power structures from the 19th century to now.,medium,theoretical
+What are the potential psychological effects of pervasive virtual reality environments on identity formation?,medium,theoretical
+Compare the policy approaches to healthcare financing in single‑payer versus multi‑payer systems.,medium,theoretical
+Discuss the role of informal institutions in shaping economic development in Sub‑Saharan Africa.,hard,theoretical
+How might the emergence of decentralized finance (DeFi) reshape traditional banking regulations?,hard,theoretical
+Explain the theoretical foundations of the precautionary principle and its application to emerging technologies.,medium,theoretical
+What are the cultural and economic consequences of the gig economy's rise on labor rights?,medium,theoretical
+Critique the narrative of “American exceptionalism” in the context of contemporary foreign interventions.,hard,theoretical
+Analyze the interplay between climate migration and international refugee law.,hard,theoretical
+How could advances in synthetic biology influence future food security strategies?,medium,theoretical
+Discuss the implications of the “digital twin” concept for urban planning and smart cities.,medium,theoretical
+Explain the sociological significance of “collective effervescence” in large‑scale protests.,medium,theoretical
+What are the challenges and opportunities of implementing restorative justice in modern legal systems?,medium,theoretical
+Compare the macroeconomic effects of austerity versus stimulus policies during recessionary periods.,medium,theoretical
+What is 7 plus 5?,easy,logical
+Calculate 15% of 200.,easy,logical
+How many ounces are in a pint?,easy,logical
+"If I have 3 apples and buy 4 more, how many apples do I have total?",easy,logical
+Can you tell me the boiling point of water in Celsius?,easy,theoretical
+Give me the result of 9 multiplied by 6.,easy,logical
+Is 64 a perfect square?,easy,logical
+Do you know the capital city of France?,easy,theoretical
+Convert 2 kilometers to meters.,easy,logical
+What is the sum of the angles in a triangle?,easy,theoretical
+"If a shirt costs $25 and is on sale for 20% off, what is the new price?",easy,logical
+Tell me the number of planets in our solar system.,easy,theoretical
+Find the product of 8 and 7.,easy,logical
+What fraction of 50 is 15?,easy,logical
+How many weeks are in 3 months (approximate)?,medium,logical
+Is the chemical symbol for gold Au?,easy,theoretical
+"Calculate the average of 4, 9, and 15.",medium,logical
+"If I walk 3 miles each day for a week, how many miles will I have walked?",easy,logical
+Give the result of 100 divided by 4.,easy,logical
+Do you know the year the Declaration of Independence was signed?,easy,theoretical
+What is the square root of 81?,easy,logical
+How many centimeters are in a meter?,easy,logical
+"If I save $10 each month, how much will I have after 6 months?",easy,logical
+Tell me the atomic number of carbon.,easy,theoretical
+Convert 5 pounds to ounces.,easy,logical
+What is 12 minus 7?,easy,logical
+How many hours are there in 2 days?,easy,logical
+Is 0 an even number?,easy,logical
+Find the sum of the first five positive integers.,easy,logical
+What is the binary representation of the decimal number 5?,easy,logical
+"If a pizza is cut into 8 slices and I eat 3, how many slices are left?",easy,logical
+Calculate 45 divided by 9.,easy,logical
+How many sides does a hexagon have?,easy,theoretical
+Give me the result of 2 to the power of 3.,easy,logical
+What is the temperature in Fahrenheit if it is 0°C?,easy,logical
+"If I read 30 pages a day, how many days will it take to finish a 210-page book?",easy,logical
+Is the Earth the third planet from the Sun?,easy,theoretical
+Convert 250 milliliters to liters.,easy,logical
+What is 14 plus 6 minus 3?,easy,logical
+How many minutes are in half an hour?,easy,logical
+"If a car travels at 60 miles per hour, how far will it go in 2.5 hours?",easy,logical
+Tell me the value of π rounded to two decimal places.,easy,logical
+Is 101 a prime number?,easy,logical
+Find the product of 5 and 0.,easy,logical
+What percentage is 2 out of 50?,easy,logical
+"If I have 12 cookies and share them equally among 4 friends, how many does each friend get?",easy,logical
+Calculate the difference between 1000 and 845.,easy,logical
+How many centimeters are there in 5 meters?,easy,logical
+What is the result of 3 cubed?,easy,logical
+"Can you calculate the total interest earned on a $5,000 investment after 3 years at an annual rate of 4.5% compounded quarterly?",medium,logical
+How would I write a Python function that returns the Fibonacci sequence up to the nth term?,medium,logical
+Explain why the sky appears blue during the day but turns reddish at sunset.,medium,theoretical
+"If a train travels 120 miles in 2.5 hours, what is its average speed in kilometers per hour?",medium,logical
+Could you help me solve the equation 2x^2 - 5x + 3 = 0 and show all steps?,medium,logical
+"Give me a short SQL query to list the names of customers who placed orders over $1,000 last month.",medium,logical
+What is the probability of drawing two aces consecutively from a standard deck without replacement?,medium,logical
+Write a JavaScript snippet that toggles the visibility of a div when a button is clicked.,medium,logical
+Describe the main causes of the French Revolution in three concise bullet points.,medium,theoretical
+"If I deposit $200 monthly into a savings account with a 3% annual interest rate, how much will I have after 5 years?",medium,logical
+"Can you convert 2500 milliliters to gallons, showing the conversion factor used?",medium,logical
+"Help me figure out the area of a triangle with sides of lengths 7, 8, and 9 units.",medium,logical
+"Why does water expand when it freezes, and how does this affect pipes in cold climates?",medium,theoretical
+Provide a simple Bash command to find all .txt files larger than 2 MB in the current directory.,medium,logical
+"Calculate the compound growth of a $10,000 portfolio that grows at 7% per year, compounded annually, for 10 years.",medium,logical
+What steps should I follow to set up a basic HTML page with a linked CSS stylesheet?,medium,logical
+"If a car’s fuel efficiency is 30 miles per gallon, how many gallons will be needed for a 450-mile road trip?",medium,logical
+"Explain the difference between a stack and a queue, including a real‑world example for each.",medium,logical
+Could you solve the system of equations: 3x + 2y = 16 and 5x - y = 9?,medium,logical
+Write a SQL statement that updates the salary of employees in the 'Sales' department by 5%.,medium,logical
+How many distinct ways can the letters in the word 'LEVEL' be arranged?,medium,logical
+Provide a brief overview of how photosynthesis converts light energy into chemical energy.,medium,theoretical
+"If a loan of $15,000 has an interest rate of 6% per annum payable monthly, what is the monthly payment over a 4‑year term?",medium,logical
+Give an example of a recursive function in Python that computes the factorial of a number.,medium,logical
+What is the expected value when rolling two six‑sided dice and summing the results?,medium,logical
+Explain the principle of superposition in quantum mechanics in layman's terms.,medium,theoretical
+How would I filter a pandas DataFrame to show rows where the column 'age' is greater than 30?,medium,logical
+Calculate the surface area of a sphere with a radius of 12 cm.,medium,logical
+Can you list three major differences between IPv4 and IPv6?,medium,theoretical
+"If a bakery sells 250 cupcakes per day and each cupcake costs $2.75, what is the daily revenue?",medium,logical
+Write a C# method that checks whether a given string is a palindrome.,medium,logical
+What factors contributed to the fall of the Roman Empire?,medium,theoretical
+Determine the probability of getting exactly three heads in five flips of a fair coin.,medium,logical
+Explain how a refrigerator uses a refrigerant to remove heat from its interior.,medium,theoretical
+Help me find the derivative of f(x) = 3x^4 - 5x^2 + 7.,medium,logical
+Create a simple CSS rule that changes the background color of a page to light gray.,medium,logical
+"If a marathon is 26.2 miles, how many kilometers is that? (Use 1 mile = 1.60934 km)",medium,logical
+What are the steps to perform a binary search on a sorted list of integers?,medium,logical
+Calculate the total cost of a flight that costs $350 plus a 7.5% airport tax and a $25 baggage fee.,medium,logical
+Give me a regular expression that matches a valid email address.,medium,logical
+"Why does adding salt to ice melt it faster, and how is this used in winter road maintenance?",medium,theoretical
+Write a function in Java that returns the largest element in an integer array.,medium,logical
+"If a population grows from 1,200 to 1,560 in five years, what is the average annual growth rate (percentage)?",medium,logical
+Explain the significance of the Magna Carta in the development of constitutional law.,medium,theoretical
+How many bits are needed to represent the decimal number 1023 in binary?,medium,logical
+Provide a short Python script that reads a CSV file and prints the sum of values in the 'price' column.,medium,logical
+What is the difference between a primary key and a foreign key in relational databases?,medium,theoretical
+"If I invest $1,000 in a bond that pays 5% semi‑annually, what will be the value after 3 years?",medium,logical
+Describe how the process of osmosis works in plant cells.,medium,theoretical
+"Create an HTML form with fields for name, email, and a message, and set it to POST to /submit.",medium,logical
+"Calculate the slope of the line passing through the points (4, -2) and (9, 3).",medium,logical
+Why is diversification important in an investment portfolio?,medium,theoretical
+Write a simple PowerShell command to list all services that are currently stopped.,medium,logical
+Can you prove that every continuous function on a closed interval attains a maximum and minimum without invoking the Extreme Value Theorem?,hard,logical
+What is the time‑complexity of an optimal algorithm to find the longest increasing subsequence in a permutation of one million elements?,hard,logical
+Explain why the Navier‑Stokes equations in three dimensions remain unsolved for general initial conditions and outline the Clay Millennium approach.,hard,logical
+"If a Rust program crashes with a segmentation fault, how would you systematically debug a possible unsafe memory access while preserving borrow‑checker guarantees?",hard,logical
+"Why does the Black‑Scholes formula fail for options on assets with jump‑diffusion processes, and how can the Merton model be derived to correct it?",hard,logical
+"Could you design a deterministic finite automaton that accepts binary strings representing numbers divisible by 7, and provide its state transition table?",hard,logical
+"Given a set of 10,000 points in the plane, what is the most efficient way to compute the convex hull and why does Graham's scan achieve O(n log n) time?",medium,logical
+"Is there a closed‑form expression for the sum of the reciprocals of the triangular numbers, and how would you derive it?",medium,logical
+Explain the steps required to transform a legacy monolithic Java application into a microservices architecture while minimizing downtime.,medium,logical
+"If you have a Markov decision process with an infinite horizon and discount factor 0.95, how do you compute the optimal policy using value iteration?",medium,logical
+"What logical paradox arises when trying to define a total ordering on the set of all computable functions, and how does Russell's paradox relate?",medium,logical
+Could you outline a proof that the field of rational functions over a finite field is not algebraically closed?,hard,logical
+"Why does the Euclidean algorithm guarantee the greatest common divisor for two polynomials over a field, and how does it differ from the integer case?",medium,logical
+"In a PostgreSQL database, how would you rewrite a query with multiple correlated subqueries to use window functions for better performance?",medium,logical
+What is the reasoning behind the impossibility of a perfectly secure quantum bit commitment protocol?,hard,logical
+"If a neural network exhibits vanishing gradients on a deep LSTM, what architectural changes can mitigate the problem without sacrificing sequence length?",medium,logical
+Explain the derivation of the Euler‑Lagrange equation for a functional with higher‑order derivatives and give an example of its application.,hard,logical
+"Can you construct a non‑trivial example of a topological space that is Hausdorff but not regular, and justify the properties?",medium,logical
+"Why does the greedy algorithm fail to find the optimal solution for the knapsack problem when items can be fractionally divided, and what counterexample demonstrates this?",medium,logical
+"If a C++ program uses std::move incorrectly, leading to undefined behavior, how would you detect and fix the issue using static analysis tools?",medium,logical
+"What are the necessary and sufficient conditions for a real matrix to be diagonalizable over the complex numbers, and how does the Jordan canonical form illustrate exceptions?",hard,logical
+Explain how to compute the Fisher information matrix for a multivariate Gaussian mixture model with unknown means and covariances.,medium,logical
+"Given a blockchain that uses a proof‑of‑stake consensus, how would you model the probability of a double‑spend attack as a function of stake distribution?",medium,logical
+"Why does Gödel's first incompleteness theorem require the system to be sufficiently expressive to encode arithmetic, and can you sketch the diagonalization argument?",hard,logical
+"If a logistic regression model suffers from perfect separation, what regularization technique can restore estimability and why?",medium,logical
+"Could you design an O(n) algorithm to detect a cycle in a singly linked list without using extra memory, and explain why Floyd's Tortoise‑and‑Hare works?",medium,logical
+"What is the asymptotic behavior of the partition function p(n), and how does the Hardy–Ramanujan formula approximate it?",hard,logical
+Explain the thermodynamic justification for why a Carnot engine operating between two finite reservoirs cannot achieve 100% efficiency.,medium,logical
+"If you need to encrypt data with homomorphic properties, which scheme would you choose for additive homomorphism and why is the Paillier cryptosystem appropriate?",hard,logical
+"Why does the Banach–Tarski paradox rely on the Axiom of Choice, and can you outline the construction of a paradoxical decomposition of a sphere?",hard,logical
+What steps would you take to refactor a recursive depth‑first search implementation in Python to avoid hitting the recursion limit on very large graphs?,medium,logical
+Can you prove that the set of algebraic numbers is countable while the set of transcendental numbers is uncountable?,medium,logical
+"If an econometric model exhibits heteroskedasticity, how does the White test detect it and what corrective measures can be applied?",medium,logical
+Explain how the Fast Fourier Transform reduces the complexity of a discrete Fourier transform from O(n²) to O(n log n).,hard,logical
+"Given a cryptographic hash function with known collisions, how would you assess the impact on a blockchain's security and propose mitigation strategies?",medium,logical
+"Why does the Simplex method sometimes take exponential time despite being polynomial on average, and which pathological linear program demonstrates this?",medium,logical
+"If a machine learning pipeline includes feature scaling, why might standardization be preferable to min‑max scaling for algorithms relying on Euclidean distance?",hard,logical
+"Could you construct a proof that the chromatic number of a planar graph is at most four, summarizing the key steps of the Four‑Color Theorem?",hard,logical
+What is the significance of the Perron‑Frobenius theorem for positive matrices in ranking algorithms like PageRank?,medium,logical
+Explain how to derive the Blackwell optimality condition for a stochastic game with infinite horizon and discounted rewards.,hard,logical
+"If a SQL query suffers from a Cartesian product due to missing join conditions, how can you rewrite it using explicit JOIN syntax to avoid exponential blow‑up?",hard,logical
+"Why does the Cook‑Levin theorem imply that SAT is NP‑complete, and can you outline the reduction from any nondeterministic polynomial‑time Turing machine to SAT?",hard,logical
+What logical steps are involved in proving that the square root of 2 is irrational using a contradiction based on prime factorization?,hard,logical
+"If you need to optimize a CUDA kernel for matrix multiplication, which memory hierarchy considerations are most critical to achieve near‑peak throughput?",medium,logical
+"Explain why the Riemann hypothesis, if true, would tightly bound the error term in the prime number theorem.",hard,logical
+"Can you devise an algorithm to compute the edit distance between two strings in O(n m) time and then improve it to O(min(n,m)) space?",medium,logical
+"Why does the law of large numbers fail for heavy‑tailed distributions without finite variance, and what alternative convergence results apply?",medium,logical
+"If a financial portfolio's Sharpe ratio is negative, what does that imply about its risk‑adjusted return, and how might you restructure the assets?",medium,logical
+Explain the reasoning behind the impossibility of a universal lossless compressor that outperforms all others on every input.,medium,logical
+"What are the main challenges in proving convergence of the gradient descent algorithm on non‑convex loss surfaces, and how do recent results address saddle points?",hard,logical
+"If a JavaScript single‑page application suffers from memory leaks after repeated route changes, how would you profile and resolve the issue?",medium,logical
+Could you outline a proof that any continuous bijection from a compact space to a Hausdorff space is a homeomorphism?,hard,logical
+"Why does the use of a naive Bayes classifier violate independence assumptions in many real‑world datasets, and how can you mitigate its impact?",medium,logical
+"If a quantum circuit implements Grover's algorithm, how many oracle queries are required to locate a marked element in a database of size N, and why is this optimal?",medium,logical
+"Explain the derivation of the Black‑Scholes PDE from the replicating portfolio argument, highlighting each assumption made.",hard,logical
+"How does the concept of the social contract evolve across the works of Hobbes, Locke, Rousseau, and Kant, and what are the implications of these differences for contemporary democratic theory?",hard,theoretical
+"Critically evaluate the strengths and limitations of Marxist class analysis versus Weberian stratification theory in explaining modern socioeconomic inequality, incorporating perspectives from contemporary sociologists.",hard,theoretical
+"What are the major philosophical arguments for and against utilitarianism in the context of climate ethics, and how do they compare when applied to policy decisions about carbon emissions?",hard,theoretical
+"Provide an in-depth comparative analysis of the structuralist and post-structuralist approaches to literary criticism, focusing on how each interprets the role of language, power, and authorial intent.",hard,theoretical
+"Examine the epistemological foundations of scientific realism versus instrumentalism, and assess how each stance influences the interpretation of quantum mechanics and the measurement problem.",hard,theoretical
+"Discuss the evolution of feminist epistemology from standpoint theory to intersectional epistemic justice, and evaluate the impact of these developments on contemporary research methodologies.",hard,theoretical
+"Analyze the theoretical underpinnings of Keynesian fiscal policy and New Classical macroeconomics, and argue which framework offers a more robust explanation for persistent unemployment in advanced economies.",hard,theoretical
+"What are the core tenets of decolonial theory as articulated by thinkers such as Aníbal Quijano and Walter Mignolo, and how do they challenge conventional narratives in global history and development studies?",hard,theoretical
+"Compare and contrast the concepts of 'habitus' and 'field' in Bourdieu's theory with Giddens' structuration theory, assessing their explanatory power for social change in digital societies.",hard,theoretical
+"Critically assess the ethical arguments surrounding artificial intelligence autonomy, focusing on the tension between machine moral agency and human responsibility from both deontological and consequentialist perspectives.",hard,theoretical
+"How does the theory of cultural hegemony articulated by Gramsci intersect with contemporary media studies on digital platforms, and what does this reveal about the production of consent?",hard,theoretical
+"Provide a detailed evaluation of the realist versus constructivist paradigms in International Relations, especially regarding explanations of state behavior in the era of rising great-power competition.",hard,theoretical
+"What are the main philosophical critiques of the free market from the perspectives of Austrian economics, institutional economics, and ecological economics, and how do these critiques converge or diverge?",hard,theoretical
+"Examine the role of narrative identity in narrative therapy compared to cognitive-behavioural approaches, and discuss the implications for clinical practice with complex trauma survivors.",hard,theoretical
+Analyze the concept of 'language games' in Wittgenstein's later philosophy and its relevance to contemporary debates on legal interpretation and statutory construction.,hard,theoretical
+"Discuss the theoretical foundations and practical implications of the precautionary principle in environmental law, comparing its application in European Union policy versus United States regulatory frameworks.",hard,theoretical
+"Evaluate the strengths and weaknesses of evolutionary psychology's explanations for gendered behavior, incorporating critiques from feminist theory and cultural anthropology.",hard,theoretical
+"Contrast the phenomenological approaches of Husserl and Merleau-Ponty regarding embodiment, and assess their influence on contemporary cognitive science research on perception.",hard,theoretical
+"What is the significance of the 'dual consciousness' concept in postcolonial theory, and how does it inform current debates on multicultural education policies?",hard,theoretical
+"Provide a comprehensive comparison of the theories of social capital proposed by Putnam, Bourdieu, and Coleman, focusing on their methodological differences and implications for community development initiatives.",hard,theoretical
+"Critically examine the normative arguments for and against universal basic income, integrating perspectives from welfare economics, political philosophy, and labor market sociology.",hard,theoretical
+"Analyze the philosophical underpinnings of the concept of 'the sublime' in Kant and Burke, and discuss how each interpretation informs modern aesthetic theory in visual arts.",hard,theoretical
+"Discuss the theoretical challenges of defining 'personhood' in bioethical debates about embryonic stem cell research, referencing both natural law and relativist ethical frameworks.",hard,theoretical
+"Compare the analytical frameworks of rational choice theory and game theory in explaining collective action problems, and evaluate their applicability to contemporary climate negotiations.",hard,theoretical
+"What are the major critiques of the 'great man' theory of history from a Marxist, feminist, and poststructuralist viewpoint, and how do these critiques reshape our understanding of historical agency?",hard,theoretical
+Examine the role of 'imagined communities' in Benedict Anderson's nationalism theory and critique it using contemporary perspectives from diaspora studies and transnationalism.,hard,theoretical
+"Provide an in-depth critical analysis of the concept of 'moral luck' as presented by Nagel and Korsgaard, and discuss its relevance to legal culpability in criminal justice systems.",hard,theoretical
+"Compare the approaches to language acquisition in Chomsky's universal grammar theory and Vygotsky's sociocultural theory, assessing which better accounts for bilingual development in early childhood.",hard,theoretical
+Analyze the theoretical foundations of the 'tragedy of the commons' and assess the effectiveness of Elinor Ostrom's design principles for common-pool resource management in modern environmental governance.,hard,theoretical
+"Discuss the philosophical and theological arguments surrounding the problem of evil, contrasting Augustine's Augustinian theodicy with Leibniz's optimism, and evaluate their relevance to contemporary existential discourse.",hard,theoretical
+"Provide a complete, rigorous proof of the Prime Number Theorem using complex analysis and the properties of the Riemann zeta function.",hard,logical
+"Given the following Python snippet that implements a custom quicksort on a list of objects with a heavy __lt__ method, identify the performance bottleneck, rewrite the code to eliminate the O(n log n) overhead of repeated comparisons, and analyze the new algorithm’s time and space complexity.",hard,logical
+"Design an algorithm that, for a directed graph with up to 10^6 vertices and 5·10^6 edges, computes the size of the minimum feedback vertex set, and give a detailed approximation ratio and runtime analysis.",hard,logical
+"Prove that the class of languages decidable by a nondeterministic Turing machine in O(n log n) time is strictly contained in the class decidable in O(n^2) time, using time hierarchy theorems.",hard,logical
+You are given a CUDA kernel that performs a 3‑D convolution on a large tensor. Diagnose the shared‑memory bank conflicts and rewrite the kernel to achieve maximal occupancy while preserving numerical correctness; include a discussion of the achieved occupancy and theoretical speedup.,hard,logical
+"Construct a zero‑knowledge proof protocol for the statement that a given integer is a quadratic residue modulo a composite N, and prove its completeness, soundness, and zero‑knowledge properties.",hard,logical
+"Given the following Java program that uses a ThreadPoolExecutor to process a stream of tasks, locate the race condition that can cause tasks to be lost, propose a thread‑safe redesign, and provide a worst‑case time complexity analysis of the new design.",hard,logical
+"Provide a full proof that every finitely generated torsion‑free nilpotent group is poly‑cyclic, using the lower central series and Lie algebra techniques.",hard,logical
+"Design a data structure that supports insertion, deletion, and median queries in O(log n) worst‑case time, and prove the space complexity is O(n). Include pseudocode and a correctness proof.",hard,logical
+"Explain why the Fast Fourier Transform algorithm cannot be parallelized to achieve O(log n) depth on a PRAM without additional communication cost, and prove the lower bound on parallel depth for the DFT.",hard,logical
+"Given a Rust function that attempts to implement a lock‑free stack using atomic compare‑and‑swap, identify the memory‑ordering bugs, fix them, and formally verify linearizability of the corrected implementation.",hard,logical
+"Prove that the set of algebraic numbers is countable by constructing an explicit bijection with the natural numbers, and discuss why this does not contradict the uncountability of the reals.",hard,logical
+"You have a C program that implements a custom memory allocator with a free‑list. The allocator exhibits exponential slowdown after many allocations. Diagnose the fragmentation issue, redesign the allocator to use segregated fits, and analyze its amortized allocation and deallocation costs.",hard,logical
+"Formulate an algorithm that, given a set of n axis‑aligned rectangles, computes the total area of their union in O(n log n) time, and provide a detailed proof of correctness and complexity.",hard,logical
+"Provide a full proof that the spectral norm of a symmetric positive‑definite matrix equals its largest eigenvalue, using Rayleigh quotients and variational principles.",hard,logical
+"You are given a TensorFlow model that suffers from vanishing gradients in deep recurrent layers. Propose a mathematically grounded modification to the architecture or initialization scheme, and justify how it mitigates the issue with theoretical analysis.",hard,logical
+"Design a randomized algorithm that, with high probability, finds a Hamiltonian cycle in a dense undirected graph (minimum degree ≥ n/2) in expected O(n^2) time, and prove its correctness and runtime bound.",hard,logical
+"Given the following Scala code that uses Akka actors to implement a distributed hash table, locate the deadlock scenario caused by improper message ordering, rewrite the protocol to avoid it, and analyze the message complexity per lookup.",hard,logical
+"Prove that any continuous function f : [0,1]→ℝ that satisfies f(x)=f(x^2) for all x∈[0,1] must be constant, using fixed‑point arguments and properties of continuous functions.",hard,logical
+"Develop an algorithm to compute the edit distance between two strings of length n under the Damerau–Levenshtein metric, achieving O(n log n) time using suffix trees, and provide a rigorous proof of its time and space bounds.",hard,logical
+whats 15% of 240,easy,logical
+how much is 12x8 lol,easy,logical
+calc 7+9 pls,easy,logical
+subtract 45 from 100?,easy,logical
+divide 56 by 8 thx,easy,logical
+what's 1/4 of 80?,easy,logical
+square root of 144??,easy,logical
+what's 20% tip on 45?,easy,logical
+add 33 and 27,easy,logical
+hey 9*6?,easy,logical
+how many days in 3 weeks,easy,logical
+2/5 of 50?,easy,logical
+what's 100 minus 37?,easy,logical
+multiply 14 by 5 plz,easy,logical
+"avg of 10,20,30?",easy,logical
+explain wwi causes pls,medium,theoretical
+"how do vaccines work tho, need a paragraph",medium,theoretical
+"why is the sky blue lol, short casual explain",medium,theoretical
+what's the deal with bitcoin mining? give me a quick para plz,medium,theoretical
+tell me why cats purr in a paragraph plz,medium,theoretical
+"i need a quick rundown of photosynthesis ngl, just a paragraph",medium,theoretical
+how does the internet actually work? short explain pls,medium,theoretical
+"give me a simple intro to quantum physics, like 1 paragraph",medium,theoretical
+"why do we dream, idk need a casual expl",medium,theoretical
+"what's up with climate change, give me a short para pls",medium,theoretical
+"explain the stock market in like 5 sentences, keep it chill",medium,theoretical
+"how do taxes work in the us, short and simple paragraph",medium,theoretical
+"what's the point of meditation, explain casually",medium,theoretical
+why does coffee make me jittery? need a paragraph,medium,theoretical
+"tell me about the history of sushi, quick lowkey para",medium,theoretical
+Can you tell me a joke about binary code?,easy,theoretical
+Who is credited with creating the first spreadsheet program?,easy,theoretical
+"What famous mathematician is known for the ""Monty Hall"" problem?",easy,theoretical
+Do you know a funny one‑liner involving the Pythagorean theorem?,easy,theoretical
+Which planet was the first to have a rover named after a mathematician?,easy,theoretical
+Could you share a pun about quantum computers?,easy,theoretical
+"Who invented the word ""algorithm"" in modern computing?",easy,theoretical
+Is there a classic joke about the difference between a programmer and a mathematician?,easy,theoretical
+"What is the origin story behind the term ""debugging""?",easy,theoretical
+Can you recite a riddle that uses the concept of infinity?,easy,theoretical
+Can you write a short story about a mathematician who discovers a hidden pattern in prime numbers?,medium,theoretical
+Please compose a poem celebrating the wonder of black holes in astrophysics.,medium,theoretical
+"Could you draft a heartfelt letter from a chemist to their favorite element, describing its unique properties?",medium,theoretical
+Write a whimsical fairy tale featuring a curious robot learning to code in Python.,medium,theoretical
+Can you create a lyrical sonnet about the elegance of the Fibonacci sequence in nature?,medium,theoretical
+Please pen a brief narrative about a biologist exploring the secret language of trees.,medium,theoretical
+Could you craft a short story where a quantum physicist meets a talking particle?,medium,theoretical
+Write a playful limerick about a programmer debugging an infinite loop.,medium,theoretical
+Can you compose a reflective essay from the perspective of an AI learning to paint?,medium,theoretical
+Please write a short vignette about an astronomer discovering a new constellation and its myth.,medium,theoretical
+"A cyclist rides from town X to town Y covering a distance that takes him four hours at a steady pace. He then rides back to town X, arriving twenty minutes later than his outward trip. What was his average speed on the return leg compared with his outward speed?",medium,logical
+"A baker mixes two types of dough in a ratio where the amount of whole‑wheat dough is three times the amount of white dough. If the total weight of the mixed dough is twelve kilograms, how many kilograms of white dough are used?",medium,logical
+"An investor puts money into a savings account that earns a certain interest rate each year. After the first year the balance is fifteen percent higher than the original amount, and after the second year the balance is ten percent higher than it was at the end of the first year. How does the total increase after two years compare to the original investment?",medium,logical
+"A garden has a rectangular plot where the length is five meters more than twice the width. If the perimeter of the plot is fifty‑four meters, what are the dimensions of the garden?",medium,logical
+"A theater has rows of seats each containing the same number of chairs. If three rows are removed, the remaining chairs can be arranged in ten more columns per row than before. How many chairs were originally in each row?",medium,logical
+A car travels a distance to a mountain resort at a speed that is ten kilometers per hour slower than its speed on the return trip. The total travel time for both legs is eight hours. What is the difference in time taken for each leg?,medium,logical
+"A scientist mixes two solutions, A and B, to create a final solution that is twenty‑five percent solution A. If the amount of solution B used is three times the amount of solution A, how much of solution A was originally mixed?",medium,logical
+"A library purchases new books such that the number of fiction titles is four fewer than twice the number of non‑fiction titles. If the total number of new books is ninety‑two, how many fiction titles did the library acquire?",medium,logical
+"A baker prepares two batches of cookies. The first batch uses a certain amount of chocolate chips, and the second batch uses one‑half that amount plus three extra chips. If the total number of chocolate chips used in both batches is one hundred and twenty‑five, how many chips are in the first batch?",medium,logical
+A marathon runner completes the first half of a race at a pace that is twelve seconds per kilometer faster than the pace for the second half. The entire race takes two hours and ten minutes. How much longer does the runner take to finish the second half compared with the first half?,medium,logical
