@@ -19,7 +19,10 @@
   button { background: #2e7d32; color: white; border: none; padding: 10px 18px; border-radius: 6px; cursor: pointer; font-size: 14px; }
   button:disabled { background: #999; }
   select { padding: 8px; font-size: 14px; }
+  .answer { white-space: pre-wrap; margin-top: 12px; }
   .receipt { background: #f1f8e9; border-left: 4px solid #2e7d32; padding: 10px; margin-top: 12px; font-size: 14px; white-space: pre-wrap; }
+  .decision { background: #e3f2fd; border-left: 4px solid #1565c0; padding: 10px; margin-top: 12px; font-size: 14px; white-space: pre-wrap; }
+  .error { background: #ffebee; border-left: 4px solid #c62828; padding: 10px; margin-top: 12px; font-size: 14px; }
   table { width: 100%; border-collapse: collapse; font-size: 13px; }
   th, td { text-align: left; padding: 8px; border-bottom: 1px solid #eee; }
   th { background: #f1f8e9; }
@@ -73,6 +76,12 @@
 <script>
 let savingsChart, routeChart;
 
+// Show text safely (so symbols like < > in answers don't break the page)
+function esc(text) {
+  return String(text ?? "").replace(/&/g, "&amp;").replace(/</g, "&lt;")
+                          .replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+}
+
 async function loadStats() {
   const s = await (await fetch("/stats")).json();
   document.getElementById("queries").textContent = s.total_queries;
@@ -104,8 +113,8 @@ async function loadStats() {
 async function loadHistory() {
   const rows = await (await fetch("/history")).json();
   document.getElementById("history").innerHTML = rows.map(r =>
-    `<tr><td>${r.time}</td><td>${r.prompt}</td><td>${r.route}</td>
-     <td>${r.model.replace("openai/", "")}</td><td>${r.escalated ? "⬆️" : ""}</td>
+    `<tr><td>${esc(r.time)}</td><td>${esc(r.prompt)}</td><td>${esc(r.route)}</td>
+     <td>${esc(r.model.replace("openai/", ""))}</td><td>${r.escalated ? "⬆️" : ""}</td>
      <td>${r.co2_g.toFixed(3)}</td></tr>`
   ).join("");
 }
@@ -114,32 +123,50 @@ async function ask() {
   const prompt = document.getElementById("prompt").value.trim();
   if (!prompt) return;
   const btn = document.getElementById("askBtn");
+  const out = document.getElementById("answer");
   btn.disabled = true; btn.textContent = "Thinking...";
-  const res = await fetch("/ask", {
-    method: "POST",
-    headers: { "Content-Type": "application/json" },
-    body: JSON.stringify({ prompt: prompt, size: document.getElementById("size").value })
-  });
-  const data = await res.json();
-  const e = data.eco_receipt;
-  const r = data.routing;
-  const qc = data.quality_check;
-  document.getElementById("answer").innerHTML =
-    `<p><b>Answer:</b> ${data.answer}</p>
-     <div class="receipt">🧭 Route: ${r.route}  →  ${r.size} model, ${r.thinking} thinking
-Why: ${r.reason}
-Quality check: ${qc.checked ? (qc.passed ? "passed ✅" : "failed ❌ (" + qc.reason + ")") : "not needed"}
-Escalated: ${data.escalated ? "yes ⬆️ (moved to big model)" : "no"}
 
-🧾 Eco-Receipt
-Final model: ${e.final_model} (${e.final_thinking} thinking)
+  try {
+    const res = await fetch("/ask", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ prompt: prompt, size: document.getElementById("size").value })
+    });
+    if (!res.ok) throw new Error("Server error " + res.status + ": " + (await res.text()).slice(0, 200));
+
+    const data = await res.json();
+    const e = data.eco_receipt;
+    const r = data.routing;
+    const qc = data.quality_check;
+
+    // How the router decided (only for Auto mode)
+    const decision = r.rules_opinion
+      ? `<div class="decision">🧠 How the router decided
+📏 Rules said: ${esc(r.rules_opinion)}   (signals: ${esc(r.reason)})
+🤖 ML said:    ${esc(r.ml_opinion)}
+⚖️ Decided by: ${esc(r.decided_by)}</div>`
+      : `<div class="decision">🧠 Router skipped: model ${esc(r.decided_by)}</div>`;
+
+    out.innerHTML =
+      `<p><b>Answer:</b></p><div class="answer">${esc(data.answer)}</div>
+       <div class="receipt">🧭 Route: ${esc(r.route)}  →  ${esc(r.size)} model, ${esc(r.thinking)} thinking
+Quality check: ${qc.checked ? (qc.passed ? "passed ✅" : "failed ❌ (" + esc(qc.reason) + ")") : "not needed"}
+Escalated: ${data.escalated ? "yes ⬆️ (moved to big model)" : "no"}</div>
+       ${decision}
+       <div class="receipt">🧾 Eco-Receipt
+Final model: ${esc(e.final_model)} (${esc(e.final_thinking)} thinking)
 Calls made: ${e.calls.length}
 Tokens: ${e.total_input_tokens} in / ${e.total_output_tokens} out
 Cost: $${e.total_cost_usd}
 Energy: ${e.total_energy_wh} Wh   CO₂: ${e.total_co2_g} g
 Saved vs largest model: ${e.savings.cost_saved_percent}% cost, ${e.savings.co2_saved_percent}% CO₂</div>`;
-  btn.disabled = false; btn.textContent = "Ask";
-  loadStats(); loadHistory();
+
+    loadStats(); loadHistory();
+  } catch (err) {
+    out.innerHTML = `<div class="error">⚠️ ${esc(err.message)}</div>`;
+  } finally {
+    btn.disabled = false; btn.textContent = "Ask";
+  }
 }
 
 loadStats();
