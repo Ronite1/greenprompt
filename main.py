@@ -2,11 +2,13 @@ import os
 import re
 import time
 import sqlite3
+import numpy as np
 from fastapi import FastAPI
 from fastapi.responses import FileResponse
 from pydantic import BaseModel
 from dotenv import load_dotenv
 from litellm import completion
+from features import extra_features, pick_level
 
 load_dotenv()
 app = FastAPI(title="GreenPrompt")
@@ -70,6 +72,26 @@ CODE_SIGNS = ["def ", "class ", "import ", "select ", "{", "}", "();", "print(",
 MATH_PATTERN = r"\d+\s*[\+\-\*/%\^=]\s*\d+|\d+\s*%"
 LONG_WRITING_PATTERN = r"\b\d{3,}\s*-?\s*words?\b"   # e.g. "500-word", "1000 words"
 
+# --- Guideline rules (same as build_dataset.py) ---
+STRONG_HARD_PHRASES = [
+    "compare and contrast", "in depth", "in-depth", "in great detail", "implications",
+    "for and against", "both sides", "ethical", "morally", "critically",
+    "comprehensive", "analyse the", "analyze the",
+]
+MEDIUM_PHRASES = [
+    "why", "explain", "describe", "tips", "ways to", "how to", "how does", "how do",
+    "significance", "difference between", "steps", "advice", "guide", "pros and cons",
+    "ideas for",
+]
+SHORT_EXCEPTIONS = [
+    "short", "brief", "simple terms", "few sentences", "in a few", "50 words",
+    "100 words", "one line", "5th grade", "as if i was 5", "eli5",
+]
+WRITING_TASKS = ["essay", "story", "letter", "poem", "paragraph", "email",
+                 "article", "report", "speech", "summary"]
+ML_CONFIDENT = 60          # % confidence the ML needs to jump TWO levels (easy -> hard)
+CAUTIOUS_THRESHOLD = 0.5   # ML says "easy" only if it is at least 50% sure (v3 model)
+
 # Which model and thinking level for each (difficulty, kind)
 ROUTE_TABLE = {
     ("easy",   "theoretical"): ("small", "low"),
@@ -88,20 +110,21 @@ ESCALATION_THINKING = {"theoretical": "low", "logical": "high"}
 WEAK_ANSWER_PHRASES = ["i don't know", "i do not know", "i'm not sure", "i am not sure",
                        "i cannot", "i can't help", "unable to answer", "not enough information"]
 
-# --- Load the ML classifier once, at startup (falls back to rules if missing) ---
+# --- Load the ML classifier once, at startup (v3 first, then v2, else rules only) ---
 ML_MODEL = None
 EMBEDDER = None
-if os.path.exists("router_model.joblib"):
+MODEL_FILE = next((f for f in ["router_model_v3.joblib", "router_model.joblib"] if os.path.exists(f)), None)
+if MODEL_FILE:
     try:
         import joblib
         from sentence_transformers import SentenceTransformer
-        ML_MODEL = joblib.load("router_model.joblib")
+        ML_MODEL = joblib.load(MODEL_FILE)
         EMBEDDER = SentenceTransformer(ML_MODEL["embed_model"])
-        print("✅ ML router loaded")
+        print(f"✅ ML router loaded ({MODEL_FILE})")
     except Exception as e:
         print(f"⚠️ Could not load ML router, using rules only: {e}")
 else:
-    print("⚠️ router_model.joblib not found, using rules only")
+    print("⚠️ No router model found, using rules only")
 
 def find_words(text, words):
     """Return the words/phrases that appear as whole words in the text."""
@@ -186,19 +209,47 @@ def route_prompt(prompt):
 def ml_predict(prompt):
     """ML router: meaning-based difficulty and kind, with confidence."""
     X = EMBEDDER.encode([prompt])
+    uses_features = ML_MODEL.get("uses_features", False)
+    if uses_features:
+        X = np.hstack([X, np.array([extra_features(prompt)])])
+
     d_probs = ML_MODEL["difficulty"].predict_proba(X)[0]
     k_probs = ML_MODEL["kind"].predict_proba(X)[0]
-    d_classes = ML_MODEL["difficulty"].classes_
+    d_classes = list(ML_MODEL["difficulty"].classes_)
     k_classes = ML_MODEL["kind"].classes_
+
+    if uses_features:
+        difficulty = pick_level(d_classes, d_probs, CAUTIOUS_THRESHOLD)   # cautious decision
+    else:
+        difficulty = d_classes[d_probs.argmax()]                          # most likely
+    d_conf = float(d_probs[d_classes.index(difficulty)])
+
     return {
-        "difficulty": d_classes[d_probs.argmax()],
-        "difficulty_confidence": round(float(d_probs.max()) * 100, 1),
+        "difficulty": difficulty,
+        "difficulty_confidence": round(d_conf * 100, 1),
         "kind": k_classes[k_probs.argmax()],
         "kind_confidence": round(float(k_probs.max()) * 100, 1),
     }
 
+def asks_short(text):
+    return any(s in text for s in SHORT_EXCEPTIONS)
+
+def wants_hard(text):
+    """Guideline tie-breaker: explicit hard words win, unless the user asks for short."""
+    if asks_short(text):
+        return False
+    if any(h in text for h in STRONG_HARD_PHRASES):
+        return True
+    return "essay" in text and "write" in text and not text.startswith("how")
+
+def wants_medium(text):
+    """Guideline: why / explain / tips / ways to ... need at least a paragraph."""
+    if asks_short(text):
+        return False
+    return bool(find_words(text, MEDIUM_PHRASES))
+
 def hybrid_route(prompt):
-    """HYBRID router: ask rules and ML, then resolve conflicts with 3 rules."""
+    """HYBRID router: ask rules and ML, then resolve conflicts."""
     rules = route_prompt(prompt)
 
     if ML_MODEL is None:
@@ -208,6 +259,7 @@ def hybrid_route(prompt):
         return rules
 
     ml = ml_predict(prompt)
+    text = " ".join(prompt.lower().split())
     notes = []
 
     # Rule 1: kind -> logical wins
@@ -215,20 +267,40 @@ def hybrid_route(prompt):
     if rules["kind"] != ml["kind"]:
         notes.append("kind: logical wins")
 
-    # Rule 2: difficulty -> the higher level wins
-    if LEVELS[ml["difficulty"]] > LEVELS[rules["difficulty"]]:
-        difficulty = ml["difficulty"]
-        notes.append("difficulty: ML higher, ML wins")
-    elif LEVELS[rules["difficulty"]] > LEVELS[ml["difficulty"]]:
+    # Rule 2: difficulty -> higher wins, but ML may only jump TWO levels if confident
+    ml_lvl, rules_lvl = LEVELS[ml["difficulty"]], LEVELS[rules["difficulty"]]
+    if ml_lvl > rules_lvl:
+        if ml_lvl - rules_lvl == 1 or ml["difficulty_confidence"] >= ML_CONFIDENT:
+            difficulty = ml["difficulty"]
+            notes.append("difficulty: ML higher, ML wins")
+        else:
+            difficulty = "medium"
+            notes.append("difficulty: ML unsure, moved up one level only")
+    elif rules_lvl > ml_lvl:
         difficulty = rules["difficulty"]
         notes.append("difficulty: rules higher, rules win")
     else:
         difficulty = rules["difficulty"]
 
-    # Rule 3: short-answer override
-    if rules["short_requested"] and difficulty != "easy":
-        difficulty = "easy"
-        notes.append("short answer requested, forced easy")
+    # Rule 3a: guideline -> why/explain/tips/... need at least medium (theoretical only)
+    if kind == "theoretical" and difficulty == "easy" and wants_medium(text):
+        difficulty = "medium"
+        notes.append("guideline: explanation words, raised to medium")
+
+    # Rule 3b: guideline -> explicit hard words win (theoretical only)
+    if kind == "theoretical" and difficulty != "hard" and wants_hard(text):
+        difficulty = "hard"
+        notes.append("guideline: explicit hard words, forced hard")
+
+    # Rule 4: short request -> easy for questions, medium for writing tasks
+    if rules["short_requested"]:
+        if find_words(text, WRITING_TASKS):
+            if difficulty != "medium":
+                difficulty = "medium"
+                notes.append("short writing task, set to medium")
+        elif difficulty != "easy":
+            difficulty = "easy"
+            notes.append("short answer requested, forced easy")
 
     if not notes:
         notes.append("rules and ML agree")
